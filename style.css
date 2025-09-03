@@ -1,0 +1,323 @@
+body {
+    background-color: rgb(38, 37, 37);
+  display: flex;
+  justify-content: center;  
+  align-items: center;     
+  min-height: 100vh;        
+  margin: 0;
+  animation-iteration-count: infinite;
+}
+
+
+
+
+.ad-banner{
+    
+    width:500px;
+    height:1000px;
+    position:relative;
+    overflow: hidden;
+    background-color: #ad362e;
+    
+    
+    /*background-image: url(./img/background.jpg);*/
+
+}
+
+
+.ad-banner::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url(./img/background.jpg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: bgFadeIn 2s forwards;
+
+
+    
+}
+
+
+
+
+
+.claim{
+  position: absolute;
+  right: 24px;
+  bottom: 26px;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  opacity: 0;
+  animation: fadeIn 1s 2s forwards; /* 2s delay */
+  z-index: 40;
+}
+
+.logo{
+    inset: 0;
+    position: absolute;
+    width: auto;
+    height: auto;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+}
+
+.burger{
+  position: absolute;
+  top: 50%;
+  left: 50%; /* start just off left edge */
+  transform: translateY(-50%); /* vertical center */
+  opacity: 0;
+  animation: slideIn 1s ease-out forwards;
+  animation-delay: 3s;
+    
+}
+
+.txt-1{
+  position: absolute;
+  
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  animation: reveal 1s steps(40) forwards 3s, fadeOut 1s forwards 5s;
+  /*animation-delay: 3s;*/
+}
+
+.txt-2{
+  width: auto;
+  height: auto;
+  inset: 0;
+  position: absolute; 
+  opacity: 0;
+  animation: fadeIn 1s forwards 4s, fadeOut 1s forwards 5s;
+  /* animation-delay: 4s; */
+}
+
+.X-sign{
+  position: absolute;
+  left: 150px;
+  top: 70px;
+
+  opacity: 0;
+  animation: spinIn 0.5s ease-out forwards 6s;
+  z-index: 10;
+  
+}
+
+
+.mce_treme{
+  position: absolute;
+  opacity: 0;
+  width: auto;
+  height: auto;
+  top:99px;
+  left: 14px;
+
+  animation: unfold 0.8s ease-out forwards 7s;
+}
+
+
+.stroerer{
+  position: absolute;
+  height: auto;
+  width: auto;
+  top: 230px;
+  left: 42px;
+  opacity: 0;
+  animation: zoomOut 1s ease-out forwards 8s;
+}
+
+
+.main_logo{
+  position: absolute;
+  height: 250px;
+  width: 250px;
+  left: 125px;
+  top: 250px;
+  clip-path: inset(0 0 100% 0);
+  animation: revealDown 2s ease forwards;
+  animation-delay: 12s;
+  z-index: 50;
+}
+
+.mcex{
+  
+  position:absolute;
+  width: 250px;
+  top: 500px;
+  left: 110px;
+  opacity: 0;
+
+  transform: rotate(4.5deg);
+  z-index: 50;
+  
+  animation: fadeIn 2s ease forwards;
+  animation-delay: 12.4s;
+}
+
+@keyframes bgFadeIn {
+    from{opacity: 0;}
+    to{opacity: 1;}
+
+    
+}
+
+@keyframes fadeIn{
+    to{opacity: 1;}
+}
+
+
+@keyframes slideIn {
+  from {
+    transform: translate(-150%, -50%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal {
+  from { clip-path: inset(0 100% 0 0); }  
+  to   { clip-path: inset(0 0 0 0); }    
+
+}
+
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    transform: rotate(-360deg) scale(0.5); 
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1); 
+  }
+}
+
+
+
+@keyframes unfold {
+  0% {
+    transform: scaleX(0); 
+    transform-origin: center; 
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1); /* full width */
+    opacity: 1;
+  }
+}
+
+
+@keyframes zoomOut {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+
+/* ---------- ripple--------- */
+
+
+
+
+/* First ripple: expands fast and fades out */
+.ripple {
+  position: absolute;
+  opacity: 0;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #ad362e;
+  animation: rippleFade 0.7s forwards;
+  z-index: 30;
+  animation-delay: 11s;
+}
+
+/* Second ripple: still fades, but delayed */
+.ripple.second {
+  opacity: 0;
+  background: #ad362e;
+  animation: rippleFade 0.7s forwards;
+  animation-delay: 11.2s; /* starts after first */
+  z-index: 30;
+}
+
+/* Third ripple: solid, stays forever */
+.ripple.third {
+  position: absolute;
+  opacity: 0;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #ad362e;
+  animation: rippleSolid 0.7s forwards;
+  animation-delay: 11.4s; /* starts after second */
+  z-index: 30;
+}
+
+@keyframes rippleFade {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+  }
+  100% {
+    width: 1200px; /* big enough to cover 500x1000 */
+    height: 1200px;
+    opacity: 0;
+  }
+}
+
+@keyframes rippleSolid {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+  }
+  100% {
+    width: 1200px;
+    height: 1200px;
+    opacity: 1; /* stays solid */
+  }
+}
+
+
+
+
+
+
+
+@keyframes revealDown {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+
